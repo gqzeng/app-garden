@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 set -e
 REPO_ROOT="$(cd "$(dirname "$0")" && pwd)"
-source "$REPO_ROOT/.venv/bin/activate"
+if [ -f "$REPO_ROOT/.venv/bin/activate" ]; then
+  source "$REPO_ROOT/.venv/bin/activate"
+fi
 cd "$REPO_ROOT/backend"
 # Strip '' and '.' from sys.path so backend/alembic/ doesn't shadow the installed alembic package
 python -c "
