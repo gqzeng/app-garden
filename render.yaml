@@ -1,13 +1,13 @@
 services:
   - type: web
-    name: project-tracker
+    name: app-garden
     env: python
     buildCommand: npm --prefix frontend install && npm --prefix frontend run build
     startCommand: bash start.sh
     envVars:
       - key: DATABASE_URL
         fromDatabase:
-          name: project-tracker-db
+          name: app-garden-db
           property: connectionString
       - key: AUTH_USERNAME
         sync: false
@@ -21,5 +21,5 @@ services:
         value: "3.12.0"
 
 databases:
-  - name: project-tracker-db
+  - name: app-garden-db
     plan: free
